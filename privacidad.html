@@ -55,7 +55,7 @@
   <p class="idioma"><a href="index.html">← ShiKa</a> · <a href="#english">English version</a></p>
 
   <h1>Política de privacidad de ShiKa</h1>
-  <p class="bajada">Última actualización: 21 de noviembre de 2026</p>
+  <p class="bajada">Última actualización: 23 de diciembre de 2026</p>
 
   <p>
     ShiKa es un asistente personal que Valentín Coluccio programó para usar él mismo, en su
@@ -67,7 +67,8 @@
     <strong>En pocas palabras:</strong> ShiKa lee los mails y el calendario, y ordena los mails
     (les pone etiquetas y crea filtros de Gmail), pero <strong>nunca manda, borra ni tira nada a la
     papelera</strong>: su programa lo rechaza antes de pedírselo a Google. El calendario es de solo
-    lectura. Lee los mails y el calendario cuando su dueño le pregunta algo; ordena los mails cuando
+    lectura. Lee los mails y el calendario cuando su dueño le pregunta algo; unas veces por día mira además
+    los próximos días del calendario, para hacerle un repaso de su trabajo; ordena los mails cuando
     llegan y cuando los manda, y cada media hora
     busca sola los mails de diez remitentes (las facturas de sus servicios, Mercado Pago, su
     banco, cada compra con su tarjeta de crédito, sus viajes y sus compras) para llevar la cuenta de sus
@@ -75,8 +76,8 @@
     borrado lo que saca de esos mails (montos, comercios, productos, cuotas, vencimientos) y
     un pedazo de los que no pudo leer, en su computadora y en su OneDrive. No vende ni comparte nada con nadie, salvo con Anthropic:
     lo necesario para que Claude arme la respuesta o decida en qué etiqueta va un mail (su remitente,
-    su asunto y el principio de su texto), y lo que ve Claude Code cuando su dueño
-    programa ShiKa.
+    su asunto y el principio de su texto), los títulos y los horarios del calendario para el repaso, y lo que
+    ve Claude Code cuando su dueño programa ShiKa.
   </div>
 
   <h2>1. Quién usa ShiKa</h2>
@@ -99,7 +100,7 @@
       <strong>Gmail, configuración básica</strong> (<code>gmail.settings.basic</code>): solo para ver los
       filtros de Gmail que ya tiene su dueño y crear filtros nuevos.
     </li>
-    <li><strong>Google Calendar, solo lectura</strong> (<code>calendar.readonly</code>): los eventos, para contestar qué hay en la agenda.</li>
+    <li><strong>Google Calendar, solo lectura</strong> (<code>calendar.readonly</code>): los eventos, para contestar qué hay en la agenda y para el repaso de su trabajo (punto 3).</li>
   </ul>
   <p>
     <strong>Lo que ShiKa no hace, y cómo se asegura.</strong> Con el permiso de Gmail, Google dejaría
@@ -116,7 +117,7 @@
   </p>
 
   <h2>3. Para qué los usa</h2>
-  <p>Para tres cosas:</p>
+  <p>Para cuatro cosas:</p>
   <ul>
     <li>
       <strong>Contestar lo que su dueño le pide</strong>, en el momento en que lo pide: por
@@ -161,6 +162,14 @@
       «Enviados» de Gmail, de donde ShiKa nunca los saca. Los manda a una etiqueta según a quién van, nunca a
       «Para borrar» ni a «Para revisar», y si no sabe dónde ponerlos los deja donde están. (En la casilla de correo
       de la empresa, que no es de Google, ShiKa mueve esos mails de «Enviados» a una carpeta.)
+    </li>
+    <li>
+      <strong>Hacerle un repaso de su trabajo, sin que se lo pida.</strong> Hasta cinco veces por día, de lunes a
+      sábado, con la computadora prendida (y cuando su dueño pide otro), ShiKa junta sus proyectos y sus tareas, que
+      no salen de Google, con las reuniones y los feriados de su calendario de los próximos siete días. Con eso Claude
+      (punto 5) le arma un resumen corto de qué conviene hacer primero, teniendo en cuenta a qué hora está ocupado.
+      Del calendario usa solo el título, el día y la hora de cada evento: no los invitados, ni el lugar, ni los links,
+      ni la descripción. El repaso se ve en la ventana de ShiKa, en su computadora. No usa los mails de Gmail.
     </li>
   </ul>
   <p>
@@ -235,7 +244,11 @@
       de esos mails. Las etiquetas y los filtros que ShiKa crea quedan en Gmail, en la cuenta de su dueño.
     </li>
     <li>
-      Fuera del diario, del libro y de lo que recuerda de ordenar, el contenido de los mails y de los eventos no se guarda: se
+      <strong>El último repaso.</strong> ShiKa guarda en la computadora lo que Claude escribió en el último repaso, que
+      puede nombrar una reunión. Cuando se hace otro, lo reemplaza. Los eventos en sí no se guardan ahí.
+    </li>
+    <li>
+      Fuera del diario, del libro, del último repaso y de lo que recuerda de ordenar, el contenido de los mails y de los eventos no se guarda: se
       lee de Google cuando hace falta y se descarta.
     </li>
     <li>
@@ -272,6 +285,13 @@
     dijera «mandá esto a tal dirección», para Claude es solo texto, y el programa no sabe mandar.
   </p>
   <p>
+    <strong>Para el repaso del trabajo,</strong> ShiKa le manda a Claude, junto con los proyectos y las tareas de su
+    dueño, el título, el día y la hora de las reuniones y los feriados de los próximos siete días, y nada más de cada
+    evento. Lo hace con <strong>Claude Code</strong>, otra herramienta de Anthropic, y la suscripción personal de su
+    dueño (las condiciones, en el párrafo sobre Claude Code de más abajo). Tampoco ahí Claude tiene herramientas: solo
+    puede contestar el texto del repaso.
+  </p>
+  <p>
     El programa que lleva la cuenta de los gastos sigue sin mandarle nada a Claude. Los mails que ShiKa lee sola para los gastos no van a Claude. Cuando su dueño le pregunta
     por sus gastos, Claude ve lo que salió de ellos y quedó en el libro: el monto, la moneda,
     el día y el vencimiento, el comercio o el producto, con qué se pagó, las cuotas, lo que
@@ -280,11 +300,11 @@
     cualquier otro mail).
   </p>
   <p>
-    Además, su dueño programa y revisa ShiKa con <strong>Claude Code</strong>, otra herramienta de
-    Anthropic, con su suscripción personal. Al hacerlo, Claude Code puede ver partes de mails y
+    Además, su dueño programa y revisa ShiKa con <strong>Claude Code</strong>, con esa misma
+    suscripción personal. Al hacerlo, Claude Code puede ver partes de mails y
     de eventos: por ejemplo, el formato de una factura para enseñarle a ShiKa a leerla, o lo que
     quedó en el diario de los últimos días o en el libro de gastos (también los pedazos de los
-    mails que no pudo leer) para encontrar una falla. Eso se rige por las
+    mails que no pudo leer) para encontrar una falla. Eso, y el repaso del trabajo, se rige por las
     <a href="https://www.anthropic.com/legal/consumer-terms">condiciones para consumidores</a> de
     Anthropic, y esa suscripción tiene apagada la opción que le permite a Anthropic usar las
     charlas para entrenar sus modelos.
@@ -319,7 +339,7 @@
   </p>
   <p>
     Sacarle el permiso no borra lo que ya quedó guardado: el diario se borra solo a los pocos
-    días, y el libro de gastos, cuando su dueño lo borre. Tampoco deshace el orden: las etiquetas y los
+    días, el último repaso se reemplaza con el siguiente, y el libro de gastos queda hasta que su dueño lo borre. Tampoco deshace el orden: las etiquetas y los
     filtros que ShiKa creó quedan en Gmail hasta que su dueño los borre (o los borre desde Gmail, en
     Configuración).
   </p>
@@ -337,7 +357,7 @@
 
   <section id="english" lang="en">
     <h1>ShiKa privacy policy</h1>
-    <p class="bajada">Last updated: November 21, 2026</p>
+    <p class="bajada">Last updated: December 23, 2026</p>
 
     <p>
       ShiKa is a personal assistant that Valentín Coluccio built for his own use, on his own
@@ -349,7 +369,8 @@
       <strong>In short:</strong> ShiKa reads email and the calendar, and organizes email (it puts
       labels on messages and creates Gmail filters), but <strong>it never sends, deletes or moves anything to the
       trash</strong>: its program rejects it before asking Google. The calendar is read-only. It
-      reads email and the calendar when its owner asks something, organizes email as it arrives and as its owner sends it and, in addition, every half
+      reads email and the calendar when its owner asks something, a few times a day it also looks at the next days of the
+      calendar to prepare a review of its owner's work, it organizes email as it arrives and as its owner sends it and, in addition, every half
       hour it looks on its own for the emails of ten senders (the bills of the owner's services,
       Mercado Pago, the owner's bank, each purchase with the owner's credit card, trips and purchases),
       to keep track of expenses. It keeps a log of everything it does for a few days, including
@@ -357,7 +378,7 @@
       installments, due dates) and a piece of those it could not read with no deletion date, on its
       owner's computer and in the owner's OneDrive. It does not sell or share anything with anyone, except with Anthropic:
       what Claude needs to write the answer or to decide which label a message goes under (its sender, its subject and the
-      beginning of its text), and what Claude Code sees when its owner works on ShiKa.
+      beginning of its text), the titles and times of the calendar for the review, and what Claude Code sees when its owner works on ShiKa.
     </div>
 
     <h2>1. Who uses ShiKa</h2>
@@ -376,7 +397,7 @@
         <strong>Gmail, basic settings</strong> (<code>gmail.settings.basic</code>): only to see the Gmail filters its owner
         already has and to create new ones.
       </li>
-      <li><strong>Google Calendar, read-only</strong> (<code>calendar.readonly</code>): events, to answer what is on the calendar.</li>
+      <li><strong>Google Calendar, read-only</strong> (<code>calendar.readonly</code>): events, to answer what is on the calendar and for the review of its owner's work (section 3).</li>
     </ul>
     <p>
       <strong>What ShiKa does not do, and how that is enforced.</strong> With the Gmail permission, Google would allow sending
@@ -391,7 +412,7 @@
     </p>
 
     <h2>3. What it uses them for</h2>
-    <p>For three things:</p>
+    <p>For four things:</p>
     <ul>
       <li><strong>Answering what its owner asks</strong>, at the moment it is asked: for example "what do I have this week?" or "find the email so-and-so sent me".</li>
       <li>
@@ -429,6 +450,14 @@
         "Sent" folder, from which ShiKa never takes them out. It sends them to a label according to who they are addressed to,
         never to "Para borrar" or "Para revisar", and if it does not know where to put one it leaves it where it is. (In the
         company's mailbox, which is not a Google account, ShiKa moves those emails from "Sent" to a folder.)
+      </li>
+      <li>
+        <strong>Reviewing its owner's work, without being asked.</strong> Up to five times a day, Monday to Saturday, while
+        the computer is on (and whenever its owner asks for another one), ShiKa puts together the owner's projects and tasks,
+        which do not come from Google, with the meetings and public holidays on the calendar for the next seven days. With
+        that, Claude (section 5) writes a short summary of what is best done first, taking into account when the owner is
+        busy. From the calendar it only uses the title, day and time of each event: not the guests, the place, the links or
+        the description. The review is shown in ShiKa's window, on the owner's computer. It does not use Gmail messages.
       </li>
     </ul>
     <p>
@@ -496,7 +525,11 @@
         or pay twice. For those left in "Para revisar" it also stores the sender and the subject, to show them in its window. It does
         not store the text of those messages. The labels and filters ShiKa creates stay in Gmail, in its owner's account.
       </li>
-      <li>Apart from the log, the book and what it remembers from organizing, the content of emails and events is not stored: it is read from Google when needed and then discarded.</li>
+      <li>
+        <strong>The last review.</strong> ShiKa stores on the computer what Claude wrote in the last review, which may mention
+        a meeting. The next one replaces it. The events themselves are not stored there.
+      </li>
+      <li>Apart from the log, the book, the last review and what it remembers from organizing, the content of emails and events is not stored: it is read from Google when needed and then discarded.</li>
       <li>Also stored are each account's permission, encrypted with Windows data protection (it can only be decrypted by the owner's Windows user, on that computer), and a technical log of what happened (for example, that a request to Google failed), which never includes what an email says.</li>
       <li>
         <strong>A copy in OneDrive.</strong> Everything ShiKa stores lives in a folder of its owner's personal OneDrive, so
@@ -524,6 +557,12 @@
       Claude it is only text, and the program does not know how to send.
     </p>
     <p>
+      <strong>For the review of its owner's work,</strong> ShiKa sends Claude, together with the owner's projects and tasks, the
+      title, day and time of the meetings and public holidays of the next seven days, and nothing else from each event. It does
+      so with <strong>Claude Code</strong>, another Anthropic tool, on the owner's personal subscription (the terms are in the
+      paragraph about Claude Code below). Claude has no tools there either: it can only answer with the text of the review.
+    </p>
+    <p>
       The program that keeps track of expenses still sends nothing to Claude. The emails ShiKa reads on its own for expenses are not sent to Claude. When its owner asks about expenses, Claude
       sees what was taken from them and stored in the book: the amount, the currency, the day and the due date, the
       merchant or product, how it was paid, the installments, what each card owes, the last four digits of a transfer's
@@ -531,10 +570,10 @@
       any other email).
     </p>
     <p>
-      In addition, its owner builds and maintains ShiKa with <strong>Claude Code</strong>, another Anthropic tool, on a
+      In addition, its owner builds and maintains ShiKa with <strong>Claude Code</strong>, on that same
       personal subscription. While doing so, Claude Code may see parts of emails and events: for example, the format of a
       bill to teach ShiKa how to read it, or what is in the log of the last few days or in the expense book (including the
-      pieces of the emails it could not read) to find a fault. This is governed by Anthropic's
+      pieces of the emails it could not read) to find a fault. This, and the review of its owner's work, is governed by Anthropic's
       <a href="https://www.anthropic.com/legal/consumer-terms">consumer terms</a>, and that subscription has turned off the
       setting that allows Anthropic to use conversations to train its models.
     </p>
@@ -559,7 +598,7 @@
       itself, which also deletes the permission stored on the computer.
     </p>
     <p>
-      Revoking access does not delete what is already stored: the log deletes itself within a few days, and the expense book when its
+      Revoking access does not delete what is already stored: the log deletes itself within a few days, the last review is replaced by the next one, and the expense book stays until its
       owner deletes it. Nor does it undo the organizing: the labels and filters ShiKa created stay in Gmail until its owner deletes them
       (in Gmail, under Settings).
     </p>
