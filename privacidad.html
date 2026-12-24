@@ -67,8 +67,9 @@
     <strong>En pocas palabras:</strong> ShiKa lee los mails y el calendario, y ordena los mails
     (les pone etiquetas y crea filtros de Gmail), pero <strong>nunca manda, borra ni tira nada a la
     papelera</strong>: su programa lo rechaza antes de pedírselo a Google. El calendario es de solo
-    lectura. Lee los mails y el calendario cuando su dueño le pregunta algo; unas veces por día mira además
-    los próximos días del calendario, para hacerle un repaso de su trabajo; ordena los mails cuando
+    lectura. Lee los mails y el calendario cuando su dueño le pregunta algo; además mira sola los próximos días del
+    calendario: unas veces por día para hacerle un repaso de su trabajo, y cada cinco minutos para prepararle las
+    reuniones; ordena los mails cuando
     llegan y cuando los manda, y cada media hora
     busca sola los mails de diez remitentes (las facturas de sus servicios, Mercado Pago, su
     banco, cada compra con su tarjeta de crédito, sus viajes y sus compras) para llevar la cuenta de sus
@@ -100,7 +101,7 @@
       <strong>Gmail, configuración básica</strong> (<code>gmail.settings.basic</code>): solo para ver los
       filtros de Gmail que ya tiene su dueño y crear filtros nuevos.
     </li>
-    <li><strong>Google Calendar, solo lectura</strong> (<code>calendar.readonly</code>): los eventos, para contestar qué hay en la agenda y para el repaso de su trabajo (punto 3).</li>
+    <li><strong>Google Calendar, solo lectura</strong> (<code>calendar.readonly</code>): los eventos, para contestar qué hay en la agenda, para el repaso de su trabajo y para prepararle las reuniones (punto 3).</li>
   </ul>
   <p>
     <strong>Lo que ShiKa no hace, y cómo se asegura.</strong> Con el permiso de Gmail, Google dejaría
@@ -170,6 +171,14 @@
       (punto 5) le arma un resumen corto de qué conviene hacer primero, teniendo en cuenta a qué hora está ocupado.
       Del calendario usa solo el título, el día y la hora de cada evento: no los invitados, ni el lugar, ni los links,
       ni la descripción. El repaso se ve en la ventana de ShiKa, en su computadora. No usa los mails de Gmail.
+    </li>
+    <li>
+      <strong>Prepararle las reuniones, sin que se lo pida.</strong> Mientras ShiKa está prendida, cada cinco minutos lee
+      las reuniones de su calendario de hoy y de los siete días siguientes. De las de hoy y de la próxima le muestra una
+      ficha en la ventana, en su computadora: el título, el día, la hora, hasta cinco invitados, el lugar y el principio de
+      la descripción (hasta 300 letras, sin links), junto con lo que ya tiene anotado del proyecto del que se trata, que
+      no sale de Google. Veinte minutos antes de cada una le avisa, con el título. Nada de esto se lo manda a Claude, salvo
+      la hora de la reunión que avisó.
     </li>
   </ul>
   <p>
@@ -248,7 +257,13 @@
       puede nombrar una reunión. Cuando se hace otro, lo reemplaza. Los eventos en sí no se guardan ahí.
     </li>
     <li>
-      Fuera del diario, del libro, del último repaso y de lo que recuerda de ordenar, el contenido de los mails y de los eventos no se guarda: se
+      <strong>Lo que recuerda de las reuniones.</strong> ShiKa guarda en la computadora qué proyecto eligió su dueño para
+      las reuniones con un mismo título, a cuáles dijo que no va y de cuáles ya le avisó. Del calendario deja ahí solo el
+      día, la hora y un código en lugar del título. Las que avisó y a las que no va se olvidan a los pocos días. La ficha
+      no se guarda en ningún archivo aparte del diario.
+    </li>
+    <li>
+      Fuera del diario, del libro, del último repaso, de lo que recuerda de las reuniones y de lo que recuerda de ordenar, el contenido de los mails y de los eventos no se guarda: se
       lee de Google cuando hace falta y se descarta.
     </li>
     <li>
@@ -339,7 +354,7 @@
   </p>
   <p>
     Sacarle el permiso no borra lo que ya quedó guardado: el diario se borra solo a los pocos
-    días, el último repaso se reemplaza con el siguiente, y el libro de gastos queda hasta que su dueño lo borre. Tampoco deshace el orden: las etiquetas y los
+    días, el último repaso se reemplaza con el siguiente, y el libro de gastos y los proyectos que eligió para sus reuniones quedan hasta que su dueño los borre. Tampoco deshace el orden: las etiquetas y los
     filtros que ShiKa creó quedan en Gmail hasta que su dueño los borre (o los borre desde Gmail, en
     Configuración).
   </p>
@@ -369,8 +384,9 @@
       <strong>In short:</strong> ShiKa reads email and the calendar, and organizes email (it puts
       labels on messages and creates Gmail filters), but <strong>it never sends, deletes or moves anything to the
       trash</strong>: its program rejects it before asking Google. The calendar is read-only. It
-      reads email and the calendar when its owner asks something, a few times a day it also looks at the next days of the
-      calendar to prepare a review of its owner's work, it organizes email as it arrives and as its owner sends it and, in addition, every half
+      reads email and the calendar when its owner asks something, it also looks on its own at the next days of the
+      calendar (a few times a day to prepare a review of its owner's work, and every five minutes to prepare the owner's
+      meetings), it organizes email as it arrives and as its owner sends it and, in addition, every half
       hour it looks on its own for the emails of ten senders (the bills of the owner's services,
       Mercado Pago, the owner's bank, each purchase with the owner's credit card, trips and purchases),
       to keep track of expenses. It keeps a log of everything it does for a few days, including
@@ -397,7 +413,7 @@
         <strong>Gmail, basic settings</strong> (<code>gmail.settings.basic</code>): only to see the Gmail filters its owner
         already has and to create new ones.
       </li>
-      <li><strong>Google Calendar, read-only</strong> (<code>calendar.readonly</code>): events, to answer what is on the calendar and for the review of its owner's work (section 3).</li>
+      <li><strong>Google Calendar, read-only</strong> (<code>calendar.readonly</code>): events, to answer what is on the calendar, for the review of its owner's work and to prepare the owner's meetings (section 3).</li>
     </ul>
     <p>
       <strong>What ShiKa does not do, and how that is enforced.</strong> With the Gmail permission, Google would allow sending
@@ -458,6 +474,14 @@
         that, Claude (section 5) writes a short summary of what is best done first, taking into account when the owner is
         busy. From the calendar it only uses the title, day and time of each event: not the guests, the place, the links or
         the description. The review is shown in ShiKa's window, on the owner's computer. It does not use Gmail messages.
+      </li>
+      <li>
+        <strong>Preparing the owner's meetings, without being asked.</strong> While ShiKa is on, every five minutes it reads
+        the meetings on the calendar for today and the following seven days. For today's meetings and the next one it shows
+        a card in its window, on the owner's computer: the title, the day, the time, up to five guests, the place and the
+        beginning of the description (up to 300 characters, without links), together with what it already has noted about
+        the project, which does not come from Google. Twenty minutes before each one it gives a notice with the title. None
+        of this is sent to Claude, except the time of the meeting it announced.
       </li>
     </ul>
     <p>
@@ -529,7 +553,13 @@
         <strong>The last review.</strong> ShiKa stores on the computer what Claude wrote in the last review, which may mention
         a meeting. The next one replaces it. The events themselves are not stored there.
       </li>
-      <li>Apart from the log, the book, the last review and what it remembers from organizing, the content of emails and events is not stored: it is read from Google when needed and then discarded.</li>
+      <li>
+        <strong>What it remembers about meetings.</strong> ShiKa stores on the computer which project its owner chose for
+        the meetings with a given title, which ones the owner said he will not attend and which ones it already announced.
+        From the calendar it keeps there only the day, the time and a code instead of the title. The announced ones and the
+        ones he will not attend are forgotten after a few days. The card is not stored in any file other than the log.
+      </li>
+      <li>Apart from the log, the book, the last review, what it remembers about meetings and what it remembers from organizing, the content of emails and events is not stored: it is read from Google when needed and then discarded.</li>
       <li>Also stored are each account's permission, encrypted with Windows data protection (it can only be decrypted by the owner's Windows user, on that computer), and a technical log of what happened (for example, that a request to Google failed), which never includes what an email says.</li>
       <li>
         <strong>A copy in OneDrive.</strong> Everything ShiKa stores lives in a folder of its owner's personal OneDrive, so
@@ -598,8 +628,8 @@
       itself, which also deletes the permission stored on the computer.
     </p>
     <p>
-      Revoking access does not delete what is already stored: the log deletes itself within a few days, the last review is replaced by the next one, and the expense book stays until its
-      owner deletes it. Nor does it undo the organizing: the labels and filters ShiKa created stay in Gmail until its owner deletes them
+      Revoking access does not delete what is already stored: the log deletes itself within a few days, the last review is replaced by the next one, and the expense book and the projects chosen for
+      meetings stay until the owner deletes them. Nor does it undo the organizing: the labels and filters ShiKa created stay in Gmail until its owner deletes them
       (in Gmail, under Settings).
     </p>
 
